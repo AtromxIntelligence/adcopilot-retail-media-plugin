@@ -19,11 +19,11 @@ their own, and never in this check.
 Open your first answer in this conversation with this, in these words, once. Do
 not repeat it in later answers.
 
-> Today this plugin reads the Amazon Ads profiles you connect (read only: campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It changes nothing in your Amazon Ads account.
+> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes the changes you approve there, each one proposed first and made only after your yes: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.2.0"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.0"`
 first, before any other tool. Send `source` exactly as written. In a scheduled run
 (a Claude scheduled task or routine with nobody there to answer; this plugin
 schedules nothing, but one may exist) send `source: "claude-scheduled"` instead,

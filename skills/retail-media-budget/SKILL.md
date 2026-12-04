@@ -7,20 +7,20 @@ description: Do the Amazon Ads money math with AdCopilot from the figures the cu
 
 The customer wants the numbers behind their Amazon advertising worked out. This
 is Claude's own arithmetic on figures the customer gives or, when the customer has
-connected Amazon Ads, on their profile's own results, read only through this
-plugin's connector `rm`.
+connected Amazon Ads, on their profile's own results, read through this plugin's
+connector `rm`.
 
 ## Your first answer
 
 Open your first answer in this conversation with this, in these words, once. Do
 not repeat it in later answers.
 
-> Today this plugin reads the Amazon Ads profiles you connect (read only: campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It changes nothing in your Amazon Ads account.
+> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes the changes you approve there, each one proposed first and made only after your yes: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
 
 ## The figures
 
 When the question is about a profile's own spend, sales or pacing, call
-`amazon_get_context` with `source: "claude-plugin/adcopilot-retail-media/0.2.0"`
+`amazon_get_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.0"`
 (in a scheduled run, `source: "claude-scheduled"`, read only). When its
 `next_step` is `ready`, read the figures instead of asking for them:
 `amazon_account_overview` for spend and attributed sales over a period, and
@@ -89,7 +89,8 @@ is the referee for what was spent.
 ## End
 
 Close with one next step: the `retail-media-plan` skill when the target ACOS is set
-and the customer is building campaigns, or a reminder of the daily budget that
-keeps the month on pace.
+and the customer is building campaigns, the `retail-media-changes` skill when the
+customer wants a campaign's daily budget changed to the figure worked out here, or
+a reminder of the daily budget that keeps the month on pace.
 
 This skill reads only: it changes nothing in Amazon Ads or anywhere else, and deletes nothing.
