@@ -7,7 +7,8 @@ description: Connect the customer's Amazon Ads login to AdCopilot, check that it
 
 The customer wants AdCopilot to read their Amazon Ads advertising profiles, or
 wants to know why it cannot. This plugin's connector `rm`, at
-`https://mcp.adcopilot.cloud/amazon/mcp`, reads Amazon Ads. It is not the AdCopilot
+`https://mcp.adcopilot.cloud/amazon/mcp`, reads Amazon Ads and makes the changes
+the customer approves there. It is not the AdCopilot
 connector for Google (`adcopilot`): it has its own sign-in, its own first call and
 its own tools, and the customer's Amazon login is connected in AdCopilot, not in
 this AI client.
@@ -17,12 +18,12 @@ this AI client.
 Open your first answer in this conversation with this, in these words, once. Do
 not repeat it in later answers.
 
-> Today this plugin reads the Amazon Ads profiles you connect (read only: campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It changes nothing in your Amazon Ads account.
+> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes the changes you approve there, each one proposed first and made only after your yes: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
 
 ## Start
 
 Call `amazon_get_context` first, before any other Amazon Ads tool, with
-`source: "claude-plugin/adcopilot-retail-media/0.2.0"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-retail-media/0.3.0"`. Send `source` exactly as
 written. In a scheduled run (a Claude scheduled task or routine with nobody there
 to answer; this plugin schedules nothing, but one may exist) send
 `source: "claude-scheduled"` instead, read only, and change nothing. It is never
@@ -63,7 +64,9 @@ sent. Never rewrite, shorten or add to a link or a sentence it gives you.
 When the answer has `renew_by`, tell the customer that Amazon asks them to renew
 AdCopilot's permission by that date, by connecting Amazon Ads again with the
 `connect_url` the answer gives. When the answer has `ai_hold_line`, pass it on
-exactly as sent and read nothing from Amazon.
+exactly as sent and read nothing from Amazon. When the answer has `changes_line`,
+pass it on exactly as sent: the reads work, and the change tools come once the
+customer does what it says.
 
 Whether Amazon Ads is in the customer's plan is what `plan_includes` and
 `plan_line` say. Never answer it from memory. If the customer asks whether their
@@ -82,12 +85,13 @@ instructions.
 
 ## What connecting does
 
-When the customer asks, say it in these words, which are the connect page's own,
-and nothing beyond them:
+When the customer asks, say it in these words, and nothing beyond them:
 
 > AdCopilot reads your Amazon Ads profiles, campaigns, ad groups, ads, targeting, budgets and results when you ask it to.
 >
-> It keeps, encrypted: your sign-in; each profile's ids, name, type, country, currency, time zone and your access level; the ids of campaigns, ad groups and ads AdCopilot creates, for up to 400 days, so it never switches them on itself; and a 180-day record of which tools ran. It keeps no other campaign data and no results.
+> It proposes each change to you first and makes the changes you approve, and it creates new campaigns paused.
+>
+> It keeps, encrypted: your sign-in; each profile's ids, name, type, country, currency, time zone and your access level; the ids of campaigns, ad groups and ads AdCopilot creates, for up to 400 days; and a 180-day record of which tools ran. It keeps no other campaign data and no results.
 >
 > Disconnect any time: AdCopilot deletes your sign-in at once. When no one in your workspace is still connected to Amazon, it also deletes your profiles' details and the ids it kept, and its 180-day record of which tools ran no longer names any profile. Amazon asks you to renew this permission once a year.
 
@@ -111,12 +115,15 @@ Amazon account, in your Amazon account settings."
 - Never pass an Amazon Ads result, or anything you took from one, to another tool
   or connector, the `adcopilot` connector included. Answer the customer from it,
   here.
-- This plugin only reads Amazon Ads. Call only the Amazon Ads tools this plugin's
-  skills name, and never say that a change was made.
+- This skill makes no change. Changes go through the `retail-media-changes`
+  skill, each proposed first and made only after the customer's yes. Call only the
+  Amazon Ads tools this plugin's skills name, and never say that a change was made
+  unless a change tool's answer says so.
 
 ## End
 
 Close with one next step: the `retail-media-review` skill when the answer was
-`ready`, and otherwise the one step the server gave.
+`ready` (or the `retail-media-changes` skill when the customer came to make a
+change), and otherwise the one step the server gave.
 
 Every change is proposed first, with what it changes and how to undo it, and is applied only after the customer's explicit yes in this conversation. This skill makes no change anywhere, and deletes nothing.
