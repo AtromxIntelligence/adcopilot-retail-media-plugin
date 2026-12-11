@@ -23,7 +23,7 @@ not repeat it in later answers.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.1"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.2"`
 first, before any other tool. Send `source` exactly as written. In a scheduled run
 (a Claude scheduled task or routine with nobody there to answer; this plugin
 schedules nothing, but one may exist) send `source: "claude-scheduled"` instead,
@@ -75,8 +75,8 @@ this skill.
    `final_urls`. Where a name differs, use the metadata's name and say so.
 3. `search` on `ad_group_ad` with the campaign's `id`, `name` and `status`, the
    ad group's `name`, the ad's `id`, the `ad_group_ad` row's `status` and the
-   three ad-level URL fields, leaving out every row whose `ad_group_ad` status
-   is `REMOVED`.
+   three ad-level fields named above, leaving out every row whose `ad_group_ad`
+   status is `REMOVED`.
 4. `search` on `asset_group` with the campaign's `name` and the asset group's
    `name` and `final_urls`, for Performance Max campaigns.
 5. `search` on `campaign` for the campaign-level suffix and template, and on

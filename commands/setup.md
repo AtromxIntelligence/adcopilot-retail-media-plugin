@@ -9,7 +9,7 @@ Open your first answer with this, in these words, once:
 This plugin has two connectors, and each has its own sign-in: `adcopilot` for Google
 Ads, Google Tag Manager and Google Analytics, and `rm` for your Amazon Ads profiles.
 
-Then call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.1"`,
+Then call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.2"`,
 before any other tool of the `adcopilot` connector, and `amazon_get_context` with the
 same `source`, before any other tool of the `rm` connector. Send `source` exactly as
 written. In a scheduled run send `source: "claude-scheduled"` instead, read only, and
@@ -43,9 +43,8 @@ To sign in, by client. There are two sign-ins, one for `adcopilot` and one for `
 - **Claude Code.** Open Claude Code's list of MCP servers and sign in to
   `adcopilot`, then to the entry the plugin brings for Amazon Ads, `rm`, which
   Claude Code lists with this plugin's name, `adcopilot-retail-media`, in front
-  of it. If that list shows `adcopilot`
-  under another AdCopilot plugin, that is the same connector, and the sign-in
-  belongs to that entry. This plugin's README gives the same steps.
+  of it. If that list shows `adcopilot` under another AdCopilot plugin, that is
+  the same connector, and the sign-in belongs to that entry.
 - **Claude on the web, Cowork and the desktop app.** Open this plugin, then its
   Connectors tab, and connect `adcopilot`, then connect `rm`.
 
