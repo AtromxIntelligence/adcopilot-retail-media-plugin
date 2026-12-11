@@ -24,7 +24,7 @@ not repeat it in later answers.
 ## Start
 
 Call `amazon_get_context` first, before any other Amazon Ads tool, with
-`source: "claude-plugin/adcopilot-retail-media/0.3.1"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-retail-media/0.3.2"`. Send `source` exactly as
 written. In a scheduled run (a Claude scheduled task or routine with nobody there
 to answer; this plugin schedules nothing, but one may exist) send
 `source: "claude-scheduled"` instead, read only, and change nothing.
