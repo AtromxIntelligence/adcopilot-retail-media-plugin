@@ -7,8 +7,8 @@ description: Check through AdCopilot whether the Google Ads ads that send shoppe
 
 The customer runs Google Ads that send shoppers to their product pages or their
 store on Amazon, and wants to know whether those clicks are measured. This skill
-reads their Google Ads account through the AdCopilot connector at
-`https://mcp.adcopilot.cloud/mcp`. It reads no Amazon figure: it reads the
+reads their Google Ads account through this plugin's AdCopilot connector,
+`adcopilot`. It reads no Amazon figure: it reads the
 addresses the Google Ads ads send people to, and Google's own clicks and cost.
 AdCopilot does not read Amazon Attribution or Seller Central. The Amazon Ads
 profiles the customer connects are read by the `retail-media-review` skill, on
@@ -23,7 +23,7 @@ not repeat it in later answers.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.0"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.1"`
 first, before any other tool. Send `source` exactly as written. In a scheduled run
 (a Claude scheduled task or routine with nobody there to answer; this plugin
 schedules nothing, but one may exist) send `source: "claude-scheduled"` instead,
@@ -66,19 +66,19 @@ this skill.
    account. Pick the one the customer names; if they name none and there are
    several that are not manager accounts, ask, by the name Google Ads shows.
 2. `get_resource_metadata` for `ad_group_ad`, `campaign`, `customer` and
-   `asset_group`, and check that the fields you are about to read exist there:
-   `ad_group_ad.ad.final_urls`, `ad_group_ad.ad.final_url_suffix`,
-   `ad_group_ad.ad.tracking_url_template`, `ad_group_ad.status`,
-   `campaign.final_url_suffix`, `campaign.tracking_url_template`,
-   `customer.final_url_suffix`, `customer.tracking_url_template` and
-   `asset_group.final_urls`. Where a name differs, use the metadata's name and
-   say so.
-3. `search` on `ad_group_ad` with `campaign.id`, `campaign.name`,
-   `campaign.status`, `ad_group.name`, `ad_group_ad.ad.id`, `ad_group_ad.status`
-   and the three ad-level URL fields, with the condition
-   `ad_group_ad.status != 'REMOVED'`.
-4. `search` on `asset_group` with `campaign.name`, `asset_group.name` and
-   `asset_group.final_urls`, for Performance Max campaigns.
+   `asset_group`, and check that the fields you are about to read exist there.
+   In a query, write each field with its resource in front, the way the
+   metadata lists it. The fields: on `ad_group_ad`, the ad's `final_urls`,
+   `final_url_suffix` and `tracking_url_template` (they sit under its `ad`) and
+   the row's own `status`; on `campaign`, and again on `customer`,
+   `final_url_suffix` and `tracking_url_template`; on `asset_group`,
+   `final_urls`. Where a name differs, use the metadata's name and say so.
+3. `search` on `ad_group_ad` with the campaign's `id`, `name` and `status`, the
+   ad group's `name`, the ad's `id`, the `ad_group_ad` row's `status` and the
+   three ad-level URL fields, leaving out every row whose `ad_group_ad` status
+   is `REMOVED`.
+4. `search` on `asset_group` with the campaign's `name` and the asset group's
+   `name` and `final_urls`, for Performance Max campaigns.
 5. `search` on `campaign` for the campaign-level suffix and template, and on
    `customer` for the account-level ones.
 

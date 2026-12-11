@@ -1,6 +1,6 @@
 {
   "name": "adcopilot-retail-media",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Retail media help in your AI client, through AdCopilot. It works with Amazon Ads: it reads and reviews the Amazon Ads profiles you connect (an audit, wasted spend, budget pacing, a period comparison and keyword ideas) and makes the changes you approve there: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. Every change is proposed first and made only after your yes, and it never archives or deletes anything in Amazon Ads. It also checks Amazon Attribution tags on the Google Ads ads that send shoppers to Amazon, checks your Amazon Ad Tag in Google Tag Manager, reports Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts Sponsored Brands headlines and does the ACOS, TACOS and budget math. Made by Atromx Intelligence. We are an independent service provider and are not affiliated with or endorsed by Amazon.",
   "author": {
     "name": "Atromx Intelligence",

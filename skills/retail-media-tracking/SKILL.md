@@ -1,16 +1,16 @@
 ---
 name: retail-media-tracking
-description: Check through AdCopilot whether the Amazon Ad Tag, the site tag behind Amazon DSP conversion tracking and audiences, is set up in Google Tag Manager, name the proof that it fires, and stage the tag when the customer pastes Amazon's code. Use when the user asks about the Amazon Ad Tag, the Amazon Advertising Tag, the Amazon pixel, amzn.js, Amazon DSP conversion tracking, Amazon events on their own website, or whether their Amazon tag fires.
+description: Check through AdCopilot whether the Amazon Ad Tag, the site tag behind Amazon DSP conversion tracking and audiences, is set up in Google Tag Manager, name the proof that it fires, and stage the tag when the customer pastes Amazon's code. Use when the user asks about the Amazon Ad Tag, the Amazon Advertising Tag, the Amazon pixel, Amazon's amzn tag script, Amazon DSP conversion tracking, Amazon events on their own website, or whether their Amazon tag fires.
 ---
 
 # Amazon Ad Tag check in Tag Manager
 
 The customer wants to know whether Amazon's tag is in place on their own website,
 the tag Amazon uses to count conversions and build audiences from visits to sites
-outside Amazon. This skill reads their Google Tag Manager through the AdCopilot
-connector at `https://mcp.adcopilot.cloud/mcp` and, on their yes, stages tags
-there. It reads no Amazon figure: the tag is checked from the tags in Tag Manager,
-and what only Amazon's own screens can show is named below. The Amazon Ads
+outside Amazon. This skill reads their Google Tag Manager through this plugin's
+AdCopilot connector, `adcopilot`, and, on their yes, stages tags there. It reads
+no Amazon figure: the tag is checked from the tags in Tag Manager, and what only
+Amazon's own screens can show is named below. The Amazon Ads
 connector (`rm`) does not read Amazon's tag screens, so this check never calls it,
 and nothing taken from an Amazon Ads result goes into a Tag Manager tool.
 
@@ -23,7 +23,7 @@ not repeat it in later answers.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.0"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.1"`
 first, before any other tool. Send `source` exactly as written. In a scheduled run
 (a Claude scheduled task or routine with nobody there to answer; this plugin
 schedules nothing, but one may exist) send `source: "claude-scheduled"` instead,
@@ -49,13 +49,13 @@ From Amazon's own Tag Manager template page, read 15 November 2026:
   the customer copies from their Amazon Ads console, an event name (a standard
   one such as PageView, AddToShoppingCart or Checkout, or a custom name), and the
   region the tag reports to. It also has consent and matching options.
-- The tag's script is Amazon's `amzn.js`.
+- The tag's script is Amazon's own JavaScript file, named `amzn`.
 
 And at the time of writing:
 
-- The same tag can be added as code: the script Amazon gives loads `amzn.js`
-  from Amazon's ad server (its address contains `amazon-adsystem`) and calls a
-  function named `amzn`. The code in the customer's own console is the referee.
+- The same tag can be added as code: the code Amazon gives loads that `amzn`
+  script from Amazon's own ad server and calls a function also named `amzn`. The
+  code in the customer's own console is the referee.
 - Amazon also offers a server-to-server route for conversions, which needs no tag
   on the page. If the customer uses only that, nothing here will show it.
 
@@ -76,8 +76,8 @@ Find Amazon's tag among the tags:
 - a tag built from a gallery template (its type starts with `cvt_`) whose name or
   parameters show Amazon's Advertising Tag: read its tag ids and event name as the
   server returned them;
-- a Custom HTML tag (type `html`) whose code loads `amzn.js` from an address that
-  contains `amazon-adsystem`, or calls `amzn(`.
+- a Custom HTML tag (type `html`) whose code loads Amazon's `amzn` script from
+  Amazon's own ad server, or calls `amzn(`.
 
 When you cannot tell what a tag sends, say so and send the customer to Amazon's
 screens below.
@@ -126,10 +126,10 @@ Staging a tag is a change, so it follows the rule at the end of this skill.
 - Use only what the customer pastes from their own Amazon Ads console. Never
   type, complete or correct Amazon's code from memory or from this skill, and
   never supply a tag id you were not given.
-- Read the paste before you propose anything. It should load `amzn.js` from an
-  address that contains `amazon-adsystem` and call `amzn`. If it holds anything
-  else, such as another script address or other inline code, say what and do not
-  stage it: send the customer back to their Amazon Ads console for the code.
+- Read the paste before you propose anything. It should load Amazon's `amzn`
+  script from Amazon's own ad server and call `amzn`. If it holds anything else, such as a
+  script from a server that is not Amazon's or other inline code, say what and do
+  not stage it: send the customer back to their Amazon Ads console for the code.
 - If the customer would rather use Amazon's gallery template, say that adding a
   template to a container is their click in Tag Manager (Templates, then Search
   Gallery, at the time of writing), and that AdCopilot stages only Custom HTML

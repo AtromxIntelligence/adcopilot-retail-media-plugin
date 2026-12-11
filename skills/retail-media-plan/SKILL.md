@@ -24,7 +24,7 @@ not repeat it in later answers.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.0"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.1"`
 first, before any other tool, to read the business profile the customer saved
 in AdCopilot. Send `source` exactly as written. In a scheduled run send
 `source: "claude-scheduled"` instead, read only, and change nothing.

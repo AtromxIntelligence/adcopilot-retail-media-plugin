@@ -20,7 +20,7 @@ not repeat it in later answers.
 ## The figures
 
 When the question is about a profile's own spend, sales or pacing, call
-`amazon_get_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.0"`
+`amazon_get_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.1"`
 (in a scheduled run, `source: "claude-scheduled"`, read only). When its
 `next_step` is `ready`, read the figures instead of asking for them:
 `amazon_account_overview` for spend and attributed sales over a period, and

@@ -6,8 +6,8 @@ description: Make a change in the customer's connected Amazon Ads advertising pr
 # Change an Amazon Ads profile
 
 The customer wants a change made in their Amazon Ads advertising profile. This
-plugin's connector `rm`, at `https://mcp.adcopilot.cloud/amazon/mcp`, makes it,
-one change at a time and only with their yes. Eight tools make changes:
+plugin's Amazon Ads connector, `rm`, makes it, one change at a time and only with
+their yes. Eight tools make changes:
 `amazon_set_state`, `amazon_update_budget`, `amazon_update_bid`,
 `amazon_add_negatives`, `amazon_add_keywords`, `amazon_create_campaign`,
 `amazon_create_ad_group` and `amazon_create_ads`.
@@ -22,7 +22,7 @@ not repeat it in later answers.
 ## Before any change
 
 Call `amazon_get_context` first, before any other Amazon Ads tool, with
-`source: "claude-plugin/adcopilot-retail-media/0.3.0"`, unless you already
+`source: "claude-plugin/adcopilot-retail-media/0.3.1"`, unless you already
 called it in this conversation. Send `source` exactly as written. In a scheduled
 run (a Claude scheduled task or routine with nobody there to answer; this plugin
 schedules nothing, but one may exist) send `source: "claude-scheduled"` instead
