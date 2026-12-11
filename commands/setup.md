@@ -41,8 +41,9 @@ Report the two on their own. Never put Amazon Ads figures beside Google figures.
 To sign in, by client. There are two sign-ins, one for `adcopilot` and one for `rm`:
 
 - **Claude Code.** Open Claude Code's list of MCP servers and sign in to
-  `adcopilot`, then to the entry the plugin brings for Amazon Ads, which Claude
-  Code shows as `plugin:adcopilot-retail-media:rm`. If that list shows `adcopilot`
+  `adcopilot`, then to the entry the plugin brings for Amazon Ads, `rm`, which
+  Claude Code lists with this plugin's name, `adcopilot-retail-media`, in front
+  of it. If that list shows `adcopilot`
   under another AdCopilot plugin, that is the same connector, and the sign-in
   belongs to that entry. This plugin's README gives the same steps.
 - **Claude on the web, Cowork and the desktop app.** Open this plugin, then its

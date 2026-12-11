@@ -226,7 +226,7 @@ To report a security problem, write to support@adcopilot.cloud rather than openi
 
 ## Version
 
-**0.3.1 (2026-12-11)**: wording only. The skills and the `setup` command name AdCopilot's connectors (`adcopilot` and `rm`) and AdCopilot's own app in words, and the Claude Code sign-in steps are in this README's Install section. What the plugin reads and changes is the same as in 0.3.0.
+**0.3.1 (2026-12-11)**: wording only. The skills and the `setup` command name AdCopilot's connectors (`adcopilot` and `rm`), AdCopilot's own app, and Amazon's tag script and ad server in words. The traffic skill lists the UTM tagging it proposes as four named parameters, and the attribution skill lists the Google Ads fields it reads under the part of the account each belongs to. The Claude Code sign-in steps are in this README's Install section. What the plugin reads and changes is the same as in 0.3.0.
 
 **0.3.0 (2026-12-04, written against AdCopilot v2.46.52)**: the `rm` connector's eight change tools for your Amazon Ads profiles, beside its seventeen reads: pause or resume (`amazon_set_state`), daily budgets (`amazon_update_budget`), bids (`amazon_update_bid`), keywords (`amazon_add_keywords`), negatives (`amazon_add_negatives`), and new Sponsored Products campaigns, ad groups and product ads (`amazon_create_campaign`, `amazon_create_ad_group`, `amazon_create_ads`), created paused, for you to switch on in Amazon Ads. Each change is proposed first and made only after your yes in the conversation, and nothing is archived or deleted. A new skill, `retail-media-changes`, makes them; the review, plan and budget skills offer it for the changes they suggest, and every skill's first answer now says what the plugin changes.
 

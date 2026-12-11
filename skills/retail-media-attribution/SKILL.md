@@ -66,19 +66,19 @@ this skill.
    account. Pick the one the customer names; if they name none and there are
    several that are not manager accounts, ask, by the name Google Ads shows.
 2. `get_resource_metadata` for `ad_group_ad`, `campaign`, `customer` and
-   `asset_group`, and check that the fields you are about to read exist there:
-   `ad_group_ad.ad.final_urls`, `ad_group_ad.ad.final_url_suffix`,
-   `ad_group_ad.ad.tracking_url_template`, `ad_group_ad.status`,
-   `campaign.final_url_suffix`, `campaign.tracking_url_template`,
-   `customer.final_url_suffix`, `customer.tracking_url_template` and
-   `asset_group.final_urls`. Where a name differs, use the metadata's name and
-   say so.
-3. `search` on `ad_group_ad` with `campaign.id`, `campaign.name`,
-   `campaign.status`, `ad_group.name`, `ad_group_ad.ad.id`, `ad_group_ad.status`
-   and the three ad-level URL fields, with the condition
-   `ad_group_ad.status != 'REMOVED'`.
-4. `search` on `asset_group` with `campaign.name`, `asset_group.name` and
-   `asset_group.final_urls`, for Performance Max campaigns.
+   `asset_group`, and check that the fields you are about to read exist there.
+   In a query, write each field with its resource in front, the way the
+   metadata lists it. The fields: on `ad_group_ad`, the ad's `final_urls`,
+   `final_url_suffix` and `tracking_url_template` (they sit under its `ad`) and
+   the row's own `status`; on `campaign`, and again on `customer`,
+   `final_url_suffix` and `tracking_url_template`; on `asset_group`,
+   `final_urls`. Where a name differs, use the metadata's name and say so.
+3. `search` on `ad_group_ad` with the campaign's `id`, `name` and `status`, the
+   ad group's `name`, the ad's `id`, the `ad_group_ad` row's `status` and the
+   three ad-level URL fields, leaving out every row whose `ad_group_ad` status
+   is `REMOVED`.
+4. `search` on `asset_group` with the campaign's `name` and the asset group's
+   `name` and `final_urls`, for Performance Max campaigns.
 5. `search` on `campaign` for the campaign-level suffix and template, and on
    `customer` for the account-level ones.
 

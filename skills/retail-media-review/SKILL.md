@@ -107,7 +107,7 @@ figures of your own.
   comparison, say that Amazon Ads figures are reported on their own.
 - **One profile, one currency.** Never add amounts from profiles in different
   currencies together. Name the currency with every amount.
-- **Name the attribution window.** Whenever you give sales, orders, ACOS or ROAS,
+- **Name the attribution window every time.** Whenever you give sales, orders, ACOS or ROAS,
   name the attribution window the answer gives (`window`), and say that ACOS and
   ROAS are calculated by AdCopilot from Amazon's cost and sales. Pass on the
   answer's `data_note`. Figures for the last few days can still change, and
