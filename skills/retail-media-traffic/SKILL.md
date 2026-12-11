@@ -9,7 +9,7 @@ The customer wants to know what Amazon's ads sent to their own website, as Googl
 Analytics (GA4) counts it. That is the traffic from Amazon ads whose landing page
 is the customer's site, such as Amazon DSP ads pointed there, and any other link
 they tag as Amazon. This skill reads their Analytics
-property through the AdCopilot connector at `https://mcp.adcopilot.cloud/mcp`.
+property through this plugin's AdCopilot connector, `adcopilot`.
 It reads Analytics only, so it has no Amazon impressions, clicks, spend or sales,
 and it never states one. The Amazon Ads profiles the customer connects are read by
 the `retail-media-review` skill, on their own: never in this answer, and never
@@ -27,7 +27,7 @@ not repeat it in later answers.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.0"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.1"`
 first, before any other tool. Send `source` exactly as written. In a scheduled run
 (a Claude scheduled task or routine with nobody there to answer; this plugin
 schedules nothing, but one may exist) send `source: "claude-scheduled"` instead,
@@ -101,11 +101,15 @@ do not show.
   the referee: report where Analytics put the Amazon rows.
 
 Propose this tagging for each Amazon ad that lands on the site, as the customer's
-to put in the ad's landing-page address in Amazon's console, with their own
-campaign name in place of the angle brackets:
+to add to the ad's landing-page address in Amazon's console, as four UTM
+parameters:
 
-`?utm_source=amazon&utm_medium=paid_display&utm_campaign=<campaign>&utm_content=<ad or line label>`
+- `utm_source` set to `amazon`;
+- `utm_medium` set to `paid_display`;
+- `utm_campaign` set to the customer's own campaign name;
+- `utm_content` set to a label for the ad or the line.
 
+When the customer gives the landing page, write the tagged address out for them.
 Keep every value in lower case with no spaces. The first week of data in this
 table shows which channel Analytics chose. Say that this skill changes no link;
 the customer edits their ads in Amazon's console.

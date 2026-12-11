@@ -6,13 +6,13 @@ description: Review the customer's connected Amazon Ads advertising profiles thr
 # Amazon Ads review
 
 The customer wants to know how their Amazon Ads are doing. This skill reads their
-Amazon Ads advertising profiles through this plugin's connector `rm`, at
-`https://mcp.adcopilot.cloud/amazon/mcp`, which is separate from the AdCopilot
-connector for Google and has its own sign-in. This skill only reads: nothing here
-changes a campaign, budget, bid, keyword or status, and you never say that a change
-was made. When the customer wants a change made, such as a negative, a keyword, a
-bid, a budget or a pause the review points to, the `retail-media-changes` skill
-proposes it and makes it only after their yes.
+Amazon Ads advertising profiles through this plugin's Amazon Ads connector, `rm`,
+which is separate from the AdCopilot connector for Google (`adcopilot`) and has
+its own sign-in. This skill only reads: nothing here changes a campaign, budget,
+bid, keyword or status, and you never say that a change was made. When the
+customer wants a change made, such as a negative, a keyword, a bid, a budget or a
+pause the review points to, the `retail-media-changes` skill proposes it and makes
+it only after their yes.
 
 ## Your first answer
 
@@ -24,7 +24,7 @@ not repeat it in later answers.
 ## Start
 
 Call `amazon_get_context` first, before any other Amazon Ads tool, with
-`source: "claude-plugin/adcopilot-retail-media/0.3.0"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-retail-media/0.3.1"`. Send `source` exactly as
 written. In a scheduled run (a Claude scheduled task or routine with nobody there
 to answer; this plugin schedules nothing, but one may exist) send
 `source: "claude-scheduled"` instead, read only, and change nothing.

@@ -7,8 +7,8 @@ description: Check through AdCopilot whether the Google Ads ads that send shoppe
 
 The customer runs Google Ads that send shoppers to their product pages or their
 store on Amazon, and wants to know whether those clicks are measured. This skill
-reads their Google Ads account through the AdCopilot connector at
-`https://mcp.adcopilot.cloud/mcp`. It reads no Amazon figure: it reads the
+reads their Google Ads account through this plugin's AdCopilot connector,
+`adcopilot`. It reads no Amazon figure: it reads the
 addresses the Google Ads ads send people to, and Google's own clicks and cost.
 AdCopilot does not read Amazon Attribution or Seller Central. The Amazon Ads
 profiles the customer connects are read by the `retail-media-review` skill, on
@@ -23,7 +23,7 @@ not repeat it in later answers.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.0"`
+Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.1"`
 first, before any other tool. Send `source` exactly as written. In a scheduled run
 (a Claude scheduled task or routine with nobody there to answer; this plugin
 schedules nothing, but one may exist) send `source: "claude-scheduled"` instead,

@@ -6,12 +6,11 @@ description: Connect the customer's Amazon Ads login to AdCopilot, check that it
 # Connect Amazon Ads to AdCopilot
 
 The customer wants AdCopilot to read their Amazon Ads advertising profiles, or
-wants to know why it cannot. This plugin's connector `rm`, at
-`https://mcp.adcopilot.cloud/amazon/mcp`, reads Amazon Ads and makes the changes
-the customer approves there. It is not the AdCopilot
-connector for Google (`adcopilot`): it has its own sign-in, its own first call and
-its own tools, and the customer's Amazon login is connected in AdCopilot, not in
-this AI client.
+wants to know why it cannot. This plugin's Amazon Ads connector, `rm`, reads
+Amazon Ads and makes the changes the customer approves there. It is not the
+AdCopilot connector for Google (`adcopilot`): it has its own sign-in, its own
+first call and its own tools, and the customer's Amazon login is connected in
+AdCopilot, not in this AI client.
 
 ## Your first answer
 
@@ -23,7 +22,7 @@ not repeat it in later answers.
 ## Start
 
 Call `amazon_get_context` first, before any other Amazon Ads tool, with
-`source: "claude-plugin/adcopilot-retail-media/0.3.0"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-retail-media/0.3.1"`. Send `source` exactly as
 written. In a scheduled run (a Claude scheduled task or routine with nobody there
 to answer; this plugin schedules nothing, but one may exist) send
 `source: "claude-scheduled"` instead, read only, and change nothing. It is never
@@ -53,8 +52,8 @@ sent. Never rewrite, shorten or add to a link or a sentence it gives you.
 - `switch_on_accounts`: Amazon Ads is connected, but no advertising profile is
   switched on yet. The workspace owner switches profiles on in AdCopilot: give
   `accounts_url` exactly as sent when the answer has one, and otherwise say it is
-  done at `https://app.adcopilot.cloud`. Say which profiles `accounts` lists, by
-  name and country.
+  done on the Amazon Ads page of AdCopilot's own app. Say which profiles
+  `accounts` lists, by name and country.
 - `suspended`: pass on `suspended_line` exactly as sent.
 - `not_available`: say that Amazon Ads is not available for this workspace, and no
   more. Never guess why.
@@ -95,10 +94,10 @@ When the customer asks, say it in these words, and nothing beyond them:
 >
 > Disconnect any time: AdCopilot deletes your sign-in at once. When no one in your workspace is still connected to Amazon, it also deletes your profiles' details and the ids it kept, and its 180-day record of which tools ran no longer names any profile. Amazon asks you to renew this permission once a year.
 
-The customer disconnects in AdCopilot, on its Amazon Ads page at
-`https://app.adcopilot.cloud`. If they ask how to remove access at Amazon, say: "To
-remove access at Amazon too: remove AdCopilot from the apps allowed to use your
-Amazon account, in your Amazon account settings."
+The customer disconnects in AdCopilot's own app, on its Amazon Ads page. If they
+ask how to remove access at Amazon, say: "To remove access at Amazon too: remove
+AdCopilot from the apps allowed to use your Amazon account, in your Amazon
+account settings."
 
 ## What never to do
 
