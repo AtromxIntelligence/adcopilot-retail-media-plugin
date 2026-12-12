@@ -4,7 +4,7 @@ description: Check both AdCopilot sign-ins, the one for your Google products (Go
 
 Open your first answer with this, in these words, once:
 
-> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes the changes you approve there, each one proposed first and made only after your yes: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
+> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes changes there, each one proposed first: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
 
 This plugin has two connectors, and each has its own sign-in: `adcopilot` for Google
 Ads, Google Tag Manager and Google Analytics, and `rm` for your Amazon Ads profiles.
@@ -57,7 +57,6 @@ End with the one next step that fits: the `review` command to review the Amazon 
 profiles, the `check` command to check Amazon Attribution tags on Google Ads ads or
 the Amazon Ad Tag in Tag Manager, the `plan` command to plan Amazon campaigns, or,
 when the customer came to change something in Amazon Ads, the
-`retail-media-changes` skill, which proposes each change first and makes it only
-after their yes.
+`retail-media-changes` skill, which proposes each change first.
 
 If `amazon_get_context` is not among your tools, that proves nothing, because the connector's tool list can be cached or out of date: call it anyway and believe what it says. If it cannot be called, the sign-in to `rm` is not done: say so, give the sign-in steps above for the client in use, and never describe an Amazon Ads profile you did not read.

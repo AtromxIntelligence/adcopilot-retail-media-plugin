@@ -11,16 +11,15 @@ tell you and, when they have connected Amazon Ads, a look at the campaigns they 
 today. The plan itself creates nothing on Amazon. When the customer wants it built,
 the `retail-media-changes` skill can create its Sponsored Products campaigns, ad
 groups and product ads, created paused, for them to switch on in Amazon Ads, and
-add its keywords and negatives, each change proposed first and made only after
-their yes. Product targets, Sponsored Brands and display ads are built in Amazon's
-console.
+add its keywords and negatives, each change proposed first. Product targets,
+Sponsored Brands and display ads are built in Amazon's console.
 
 ## Your first answer
 
 Open your first answer in this conversation with this, in these words, once. Do
 not repeat it in later answers.
 
-> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes the changes you approve there, each one proposed first and made only after your yes: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
+> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes changes there, each one proposed first: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
 
 ## Start
 
@@ -98,8 +97,8 @@ never sold as a negative; and change bids by small steps against the target ACOS
 Say that results from the last few days can still change in Amazon's reports. With
 Amazon Ads connected, the `retail-media-review` skill finds the candidates each week
 (keyword harvest and wasted spend), and the `retail-media-changes` skill makes the
-ones the customer picks, each proposed first and made only after their yes; the
-customer can also make them in Amazon's console.
+ones the customer picks, each proposed first; the customer can also make them in
+Amazon's console.
 
 ## Sponsored Brands headlines
 
@@ -115,7 +114,7 @@ Draft five headlines for each brand campaign:
 ## What this cannot do
 
 Build or change a campaign on Amazon itself (the `retail-media-changes` skill does
-that, after the customer's yes), or check an ad against Amazon's policies. Without
+that, proposing each change first), or check an ad against Amazon's policies. Without
 Amazon Ads connected, it cannot read the customer's search terms, bids, sales or
 ACOS either. If the customer pastes figures from Amazon's console, label
 them "from you, Amazon Ads" and plan from them, never adding them to any Google

@@ -7,7 +7,7 @@ description: Connect the customer's Amazon Ads login to AdCopilot, check that it
 
 The customer wants AdCopilot to read their Amazon Ads advertising profiles, or
 wants to know why it cannot. This plugin's Amazon Ads connector, `rm`, reads
-Amazon Ads and makes the changes the customer approves there. It is not the
+Amazon Ads and makes changes there. It is not the
 AdCopilot connector for Google (`adcopilot`): it has its own sign-in, its own
 first call and its own tools, and the customer's Amazon login is connected in
 AdCopilot, not in this AI client.
@@ -17,7 +17,7 @@ AdCopilot, not in this AI client.
 Open your first answer in this conversation with this, in these words, once. Do
 not repeat it in later answers.
 
-> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes the changes you approve there, each one proposed first and made only after your yes: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
+> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes changes there, each one proposed first: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
 
 ## Start
 
@@ -88,7 +88,7 @@ When the customer asks, say it in these words, and nothing beyond them:
 
 > AdCopilot reads your Amazon Ads profiles, campaigns, ad groups, ads, targeting, budgets and results when you ask it to.
 >
-> It proposes each change to you first and makes the changes you approve, and it creates new campaigns paused.
+> It makes changes in your profiles, proposing each change to you first, and it creates new campaigns paused.
 >
 > It keeps, encrypted: your sign-in; each profile's ids, name, type, country, currency, time zone and your access level; the ids of campaigns, ad groups and ads AdCopilot creates, for up to 400 days; and a 180-day record of which tools ran. It keeps no other campaign data and no results.
 >

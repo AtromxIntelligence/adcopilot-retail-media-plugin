@@ -1,5 +1,5 @@
 ---
-description: Review your connected Amazon Ads profiles with an audit, wasted spend, budget pacing, keyword ideas from search terms and Amazon's own suggested bids and budgets; any change it suggests is made only after your yes.
+description: Review your connected Amazon Ads profiles with an audit, wasted spend, budget pacing, keyword ideas from search terms and Amazon's own suggested bids and budgets; any change it suggests is proposed first.
 ---
 
 Follow the `retail-media-review` skill.
@@ -9,7 +9,7 @@ the campaign, the dates or the question, and do not ask for it again: $ARGUMENTS
 
 Offer the `retail-media-changes` skill when the customer wants a change the review
 suggested made, such as negatives, keywords, a bid, a budget or a pause: it proposes
-each one first and makes it only after their yes. Offer the `retail-media-budget`
+each one first. Offer the `retail-media-budget`
 skill when the customer wants the target ACOS or the budget worked out from what the
 review showed.
 
