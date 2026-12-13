@@ -91,34 +91,39 @@ Amazon Ads figures are reported on their own: never added to, compared with, or 
 
 The plugin is MIT licensed. The AdCopilot connectors it brings are a hosted service, so you need an AdCopilot account to use them.
 
-- `adcopilot`, at https://mcp.adcopilot.cloud/mcp, reaches your Google products:
-  Google Ads, Google Analytics, Search Console and Google Tag Manager. This plugin
-  uses Google Ads, Google Tag Manager and Google Analytics.
 - `rm`, at https://mcp.adcopilot.cloud/amazon/mcp, reads your Amazon Ads profiles
   and makes changes there. It has its own sign-in. Its first
   answer says whether your workspace's plan includes Amazon Ads. If your `rm`
   sign-in came before its change tools did, its first answer says so and what to
   do; the reads keep working.
+- `adcopilot`, at https://mcp.adcopilot.cloud/mcp, reaches your Google products:
+  Google Ads, Google Analytics, Search Console and Google Tag Manager. This plugin
+  uses Google Ads, Google Tag Manager and Google Analytics. You need it only if
+  you also use Google Ads, Tag Manager or Analytics with this plugin.
 
 ## Install
 
 **Claude on the web, Cowork and the desktop app.** Open Customize, then Plugins,
 search for AdCopilot Retail Media, and Add it. Then open the plugin's Connectors
-tab, Connect `adcopilot` and `rm`, and sign in to each.
+tab, Connect `rm`, and sign in. Connect `adcopilot` too only if you also use
+Google Ads, Tag Manager or Analytics with this plugin.
 
 **Claude Code.** Run `/plugin marketplace add AtromxIntelligence/adcopilot-retail-media-plugin`,
 then `/plugin install adcopilot-retail-media@adcopilot-retail-media-plugin`, then
-`/mcp` to sign in to `adcopilot` and to `rm`, which Claude Code shows as
-`plugin:adcopilot-retail-media:rm`.
+`/mcp` to sign in to `rm`, which Claude Code shows as
+`plugin:adcopilot-retail-media:rm`. Sign in to `adcopilot` there too only if you
+also use Google Ads, Tag Manager or Analytics with this plugin.
 
-**Then, once,** connect your Google products in AdCopilot at https://app.adcopilot.cloud.
-For this plugin that is Google Ads, Google Tag Manager and Google Analytics. Which
-accounts, containers and properties the plugin can see depends on the Google login
-you connect. Then connect your Amazon login: the `setup` command gives you the
+**Then, once,** connect your Amazon login: the `setup` command gives you the
 link. You choose where you sell (North America; Europe, India, the Middle East and
 Africa; or the Far East) and sign in at Amazon on Amazon's own screen. Which
 advertising profiles the plugin can read depends on your access to each one at
-Amazon, and the workspace owner switches each one on in AdCopilot.
+Amazon. New profiles switch on by themselves, up to your plan's ad account limit.
+Within that limit, the workspace owner or a member can switch on more in
+AdCopilot, from the profiles their own Amazon login reaches. If you also use
+Google Ads, Tag Manager or Analytics with this plugin, connect them in AdCopilot
+at https://app.adcopilot.cloud. Which accounts, containers and properties the
+plugin can see depends on the Google login you connect.
 
 ## Already use another AdCopilot plugin?
 

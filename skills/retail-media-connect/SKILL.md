@@ -50,7 +50,9 @@ sent. Never rewrite, shorten or add to a link or a sentence it gives you.
 - `upgrade_plan`: pass on `plan_line` exactly as sent, word for word, and add
   nothing of your own: no price, no plan name, no rule.
 - `switch_on_accounts`: Amazon Ads is connected, but no advertising profile is
-  switched on yet. The workspace owner switches profiles on in AdCopilot: give
+  switched on yet. New profiles switch on by themselves, up to the plan's ad
+  account limit. Within that limit, the workspace owner or a member can switch on,
+  in AdCopilot, the profiles their own Amazon login reaches: give
   `accounts_url` exactly as sent when the answer has one, and otherwise say it is
   done on the Amazon Ads page of AdCopilot's own app. Say which profiles
   `accounts` lists, by name and country.
