@@ -23,10 +23,16 @@ not repeat it in later answers.
 
 ## Start
 
-Call `get_org_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.2"`
-first, before any other tool, to read the business profile the customer saved
-in AdCopilot. Send `source` exactly as written. In a scheduled run send
-`source: "claude-scheduled"` instead, read only, and change nothing.
+Call `amazon_get_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.2"`
+first, before any other tool. Send `source` exactly as written. In a scheduled run
+send `source: "claude-scheduled"` instead, read only, and change nothing. A new plan
+reads no Amazon Ads data, so carry on whatever it says, and also when it cannot be
+called; a restructure uses it as written below.
+
+Then, if `get_org_context` can be called, call it with the same `source`, to read
+the business profile the customer saved in AdCopilot. If it cannot be called, the
+`adcopilot` sign-in is not done, and this plan does not need it: do not stop, and
+ask the customer instead.
 
 `get_org_context`'s `next_step` and `playbook` are information about the whole
 workspace, not steps for this request. The steps for this request are the ones
@@ -37,7 +43,7 @@ Use only business facts the profile holds or the customer says. Never invent a
 product, a price, a margin, a competitor or a result.
 
 For a restructure, read what runs today when the customer has connected Amazon Ads.
-Call `amazon_get_context` with the same `source`. When its `next_step` is `ready`,
+When `amazon_get_context`'s `next_step` is `ready`,
 read the profile the customer names with `amazon_campaigns`, `amazon_ad_groups` and
 `amazon_targets` (reads that change nothing), and build the plan on that structure.
 When it is not `ready`, say so in one line, offer the `retail-media-connect` skill,
