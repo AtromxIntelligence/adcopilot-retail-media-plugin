@@ -23,7 +23,7 @@ not repeat it in later answers.
 
 ## Start
 
-Call `amazon_get_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.2"`
+Call `amazon_get_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.3"`
 first, before any other tool. Send `source` exactly as written. In a scheduled run
 send `source: "claude-scheduled"` instead, read only, and change nothing. A new plan
 reads no Amazon Ads data, so carry on whatever it says, and also when it cannot be

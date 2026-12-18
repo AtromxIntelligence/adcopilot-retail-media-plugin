@@ -10,7 +10,7 @@ This plugin has two connectors, and each has its own sign-in: `rm` for your Amaz
 Ads profiles, and `adcopilot` for Google Ads, Google Tag Manager and Google
 Analytics, needed only if you also use them with this plugin.
 
-Then call `amazon_get_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.2"`,
+Then call `amazon_get_context` with `source: "claude-plugin/adcopilot-retail-media/0.3.3"`,
 before any other tool of the `rm` connector, and `get_org_context` with the same
 `source`, before any other tool of the `adcopilot` connector. Send `source` exactly as
 written. In a scheduled run send `source: "claude-scheduled"` instead, read only, and

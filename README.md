@@ -237,6 +237,8 @@ To report a security problem, write to support@adcopilot.cloud rather than openi
 
 ## Version
 
+**0.3.3 (2026-12-18)**: wording only. Sign in to `rm` first: this README, the `setup` command and the skills put the Amazon Ads connector first, and the `adcopilot` sign-in only if you also use Google Ads, Tag Manager or Analytics. The Google skills say they need that sign-in, and the plan skill calls `amazon_get_context` first. The listing, the commands and the skills say that AdCopilot proposes each change first, in place of the older approval wording, and how a removal in Google Ads is made. What the connectors do is unchanged.
+
 **0.3.2 (2026-12-11)**: wording only. The `setup` command gives its Claude Code sign-in steps in full and no longer points to another page for them. What the plugin reads and changes is the same as in 0.3.1.
 
 **0.3.1 (2026-12-11)**: wording only. The skills and the `setup` command name AdCopilot's connectors (`adcopilot` and `rm`), AdCopilot's own app, and Amazon's tag script and ad server in words. The traffic skill lists the UTM tagging it proposes as four named parameters, and the attribution skill lists the Google Ads fields it reads under the part of the account each belongs to. The Claude Code sign-in steps are in this README's Install section. What the plugin reads and changes is the same as in 0.3.0.
