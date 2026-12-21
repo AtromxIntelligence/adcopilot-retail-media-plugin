@@ -7,7 +7,7 @@ description: Connect the customer's Amazon Ads login to AdCopilot, check that it
 
 The customer wants AdCopilot to read their Amazon Ads advertising profiles, or
 wants to know why it cannot. This plugin's Amazon Ads connector, `rm`, reads
-Amazon Ads and makes the changes the customer approves there. It is not the
+Amazon Ads and makes changes there. It is not the
 AdCopilot connector for Google (`adcopilot`): it has its own sign-in, its own
 first call and its own tools, and the customer's Amazon login is connected in
 AdCopilot, not in this AI client.
@@ -17,12 +17,12 @@ AdCopilot, not in this AI client.
 Open your first answer in this conversation with this, in these words, once. Do
 not repeat it in later answers.
 
-> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes the changes you approve there, each one proposed first and made only after your yes: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
+> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes changes there, each one proposed first: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
 
 ## Start
 
 Call `amazon_get_context` first, before any other Amazon Ads tool, with
-`source: "claude-plugin/adcopilot-retail-media/0.3.2"`. Send `source` exactly as
+`source: "claude-plugin/adcopilot-retail-media/0.3.3"`. Send `source` exactly as
 written. In a scheduled run (a Claude scheduled task or routine with nobody there
 to answer; this plugin schedules nothing, but one may exist) send
 `source: "claude-scheduled"` instead, read only, and change nothing. It is never
@@ -50,7 +50,9 @@ sent. Never rewrite, shorten or add to a link or a sentence it gives you.
 - `upgrade_plan`: pass on `plan_line` exactly as sent, word for word, and add
   nothing of your own: no price, no plan name, no rule.
 - `switch_on_accounts`: Amazon Ads is connected, but no advertising profile is
-  switched on yet. The workspace owner switches profiles on in AdCopilot: give
+  switched on yet. New profiles switch on by themselves, up to the plan's ad
+  account limit. Within that limit, the workspace owner or a member can switch on,
+  in AdCopilot, the profiles their own Amazon login reaches: give
   `accounts_url` exactly as sent when the answer has one, and otherwise say it is
   done on the Amazon Ads page of AdCopilot's own app. Say which profiles
   `accounts` lists, by name and country.
@@ -88,7 +90,7 @@ When the customer asks, say it in these words, and nothing beyond them:
 
 > AdCopilot reads your Amazon Ads profiles, campaigns, ad groups, ads, targeting, budgets and results when you ask it to.
 >
-> It proposes each change to you first and makes the changes you approve, and it creates new campaigns paused.
+> It makes changes in your profiles, proposing each change to you first, and it creates new campaigns paused.
 >
 > It keeps, encrypted: your sign-in; each profile's ids, name, type, country, currency, time zone and your access level; the ids of campaigns, ad groups and ads AdCopilot creates, for up to 400 days; and a 180-day record of which tools ran. It keeps no other campaign data and no results.
 >

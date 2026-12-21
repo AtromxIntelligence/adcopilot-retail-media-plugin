@@ -1,6 +1,6 @@
 ---
 name: retail-media-changes
-description: Make a change in the customer's connected Amazon Ads advertising profile through AdCopilot, each change proposed first and made only after the customer's explicit yes in the conversation - pause or resume a campaign, ad group or ad; change a campaign's daily budget, or a Sponsored Products ad group's default bid or its targets' bids; add keywords, negative keywords or negative products; or create a Sponsored Products campaign, ad group or product ads, created paused. Use when the user asks to change, pause, resume, raise, lower, add or create something in Amazon Ads or Amazon PPC, or to make a change a review proposed, such as negatives from wasted spend or keywords from search terms that sold.
+description: Make a change in the customer's connected Amazon Ads advertising profile through AdCopilot, each change proposed first - pause or resume a campaign, ad group or ad; change a campaign's daily budget, or a Sponsored Products ad group's default bid or its targets' bids; add keywords, negative keywords or negative products; or create a Sponsored Products campaign, ad group or product ads, created paused. Use when the user asks to change, pause, resume, raise, lower, add or create something in Amazon Ads or Amazon PPC, or to make a change a review proposed, such as negatives from wasted spend or keywords from search terms that sold.
 ---
 
 # Change an Amazon Ads profile
@@ -17,12 +17,12 @@ their yes. Eight tools make changes:
 Open your first answer in this conversation with this, in these words, once. Do
 not repeat it in later answers.
 
-> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes the changes you approve there, each one proposed first and made only after your yes: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
+> Today this plugin reads the Amazon Ads profiles you connect (campaigns, ad groups, ads, targeting, budgets, results, search terms and Amazon's own suggested bids and budgets), reviews them, and makes changes there, each one proposed first: pause or resume, daily budgets, bids, keywords and negatives, and new Sponsored Products campaigns, ad groups and ads, created paused, for you to switch on in Amazon Ads. It also checks that your Google Ads ads that send shoppers to Amazon carry an Amazon Attribution tag, checks your Amazon Ad Tag in Google Tag Manager, reads Amazon-sourced visits in Google Analytics (GA4), plans campaigns, drafts headlines and does the ACOS and budget math. It never archives or deletes anything in your Amazon Ads account.
 
 ## Before any change
 
 Call `amazon_get_context` first, before any other Amazon Ads tool, with
-`source: "claude-plugin/adcopilot-retail-media/0.3.2"`, unless you already
+`source: "claude-plugin/adcopilot-retail-media/0.3.3"`, unless you already
 called it in this conversation. Send `source` exactly as written. In a scheduled
 run (a Claude scheduled task or routine with nobody there to answer; this plugin
 schedules nothing, but one may exist) send `source: "claude-scheduled"` instead
@@ -51,8 +51,8 @@ real object and its value now.
    bidding at once; negatives only stop ads showing. Say how it is undone: a
    pause by a resume, a budget or a bid by setting the old value back. Keywords
    and negatives AdCopilot adds, and campaigns, ad groups and ads it creates,
-   stay in the profile: AdCopilot archives and deletes nothing, so the customer
-   takes those out in Amazon Ads.
+   stay in the profile: AdCopilot archives and deletes nothing in Amazon Ads, so
+   the customer takes those out there.
 2. Wait. The customer asking for a change is not yet the yes.
 3. Only after their explicit yes in this conversation, call the change tool with
    exactly what you proposed. A yes to one change is not a yes to the next, and
